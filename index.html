@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maka Revathi — AI Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0B0E14;
+    --panel: #121828;
+    --panel-2: #161d31;
+    --line: #232b42;
+    --amber: #FFB020;
+    --amber-dim: #8a611c;
+    --cyan: #4DD9C4;
+    --cyan-dim: #2f7d70;
+    --text: #E8EAED;
+    --muted: #8B93A7;
+    --faint: #545d76;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter', sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--amber); color:#1a1200;}
+  a{color:inherit;}
+
+  .wrap{max-width:1040px; margin:0 auto; padding:0 32px;}
+
+  /* background grid texture */
+  body::before{
+    content:"";
+    position:fixed; inset:0;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size:64px 64px;
+    opacity:0.18;
+    pointer-events:none;
+    z-index:0;
+  }
+
+  header.nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(11,14,20,0.88);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    max-width:1040px; margin:0 auto; padding:18px 32px;
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .nav-mark{
+    font-family:'JetBrains Mono', monospace;
+    font-size:13px; color:var(--amber); letter-spacing:0.04em;
+    display:flex; align-items:center; gap:8px;
+  }
+  .nav-mark .dot{width:6px; height:6px; border-radius:50%; background:var(--cyan); display:inline-block; animation:blink 2.4s infinite;}
+  @keyframes blink{0%,100%{opacity:1;} 50%{opacity:0.25;}}
+  .nav-links{display:flex; gap:28px; font-family:'JetBrains Mono', monospace; font-size:12.5px; color:var(--muted);}
+  .nav-links a{text-decoration:none; transition:color 0.2s;}
+  .nav-links a:hover{color:var(--amber);}
+  @media (max-width:640px){ .nav-links{display:none;} }
+
+  section{position:relative; z-index:1; padding:96px 0 0;}
+  section:first-of-type{padding-top:64px;}
+  .eyebrow{
+    font-family:'JetBrains Mono', monospace;
+    font-size:13px; color:var(--cyan);
+    display:flex; align-items:center; gap:10px;
+    margin-bottom:22px;
+  }
+  .eyebrow::before{content:"›"; color:var(--amber); font-size:16px;}
+
+  h1,h2,h3{font-family:'Space Grotesk', sans-serif; font-weight:600; letter-spacing:-0.01em;}
+
+  /* HERO */
+  .hero{padding-bottom:80px;}
+  .frame{
+    position:relative;
+    border:1px solid var(--line);
+    background:linear-gradient(180deg, var(--panel), var(--panel-2));
+    padding:56px 48px;
+  }
+  .frame::before, .frame::after,
+  .frame .corner-br, .frame .corner-bl{
+    content:""; position:absolute; width:22px; height:22px;
+    border-color:var(--amber); border-style:solid; border-width:0;
+  }
+  .frame::before{top:-1px; left:-1px; border-top-width:2px; border-left-width:2px;}
+  .frame::after{top:-1px; right:-1px; border-top-width:2px; border-right-width:2px;}
+  .frame .corner-bl{bottom:-1px; left:-1px; border-bottom-width:2px; border-left-width:2px;}
+  .frame .corner-br{bottom:-1px; right:-1px; border-bottom-width:2px; border-right-width:2px;}
+  @media (max-width:640px){ .frame{padding:36px 22px;} }
+
+  .tagbar{
+    display:flex; justify-content:space-between; align-items:center;
+    font-family:'JetBrains Mono', monospace; font-size:12px; color:var(--amber);
+    margin-bottom:28px; flex-wrap:wrap; gap:8px;
+  }
+  .tagbar span.conf{color:var(--cyan);}
+
+  .hero h1{font-size:clamp(34px, 5vw, 54px); line-height:1.08; color:#fff;}
+  .hero h1 .accent{color:var(--amber);}
+  .hero .role{
+    font-family:'JetBrains Mono', monospace; color:var(--muted); font-size:15px;
+    margin-top:14px;
+  }
+  .hero p.lede{max-width:620px; color:var(--muted); font-size:16px; margin-top:22px;}
+
+  .hero-meta{
+    display:flex; flex-wrap:wrap; gap:14px 26px;
+    margin-top:32px; padding-top:26px; border-top:1px solid var(--line);
+    font-family:'JetBrains Mono', monospace; font-size:13px; color:var(--muted);
+  }
+  .hero-meta a{text-decoration:none; display:flex; align-items:center; gap:7px; transition:color .2s;}
+  .hero-meta a:hover{color:var(--cyan);}
+  .hero-meta .sw{color:var(--faint);}
+
+  /* SECTION HEADS */
+  .section-head{display:flex; align-items:baseline; justify-content:space-between; margin-bottom:36px; flex-wrap:wrap; gap:10px;}
+  .section-head h2{font-size:26px; color:#fff;}
+  .section-head .count{font-family:'JetBrains Mono', monospace; font-size:12px; color:var(--faint);}
+
+  /* PROFILE */
+  .profile-grid{display:grid; grid-template-columns:1.3fr 1fr; gap:40px;}
+  @media (max-width:760px){ .profile-grid{grid-template-columns:1fr;} }
+  .profile-text p{color:var(--muted); font-size:15.5px;}
+  .stat-box{
+    border:1px solid var(--line); background:var(--panel);
+    padding:20px 22px; margin-bottom:14px;
+  }
+  .stat-box .k{font-family:'JetBrains Mono', monospace; font-size:11px; color:var(--cyan); text-transform:uppercase; letter-spacing:0.06em;}
+  .stat-box .v{font-family:'Space Grotesk', sans-serif; font-size:20px; color:#fff; margin-top:6px;}
+
+  /* EXPERIENCE */
+  .exp-card{
+    border:1px solid var(--line); background:var(--panel);
+    padding:28px 30px; display:flex; gap:24px; align-items:flex-start;
+  }
+  .exp-badge{
+    flex-shrink:0; width:52px; height:52px; border:1px solid var(--amber-dim);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'JetBrains Mono', monospace; color:var(--amber); font-size:13px;
+  }
+  .exp-title{font-size:18px; color:#fff; font-weight:600; font-family:'Space Grotesk', sans-serif;}
+  .exp-sub{font-family:'JetBrains Mono', monospace; font-size:12.5px; color:var(--muted); margin-top:4px;}
+  .exp-list{margin-top:14px; list-style:none;}
+  .exp-list li{color:var(--muted); font-size:14.5px; padding-left:18px; position:relative; margin-bottom:8px;}
+  .exp-list li::before{content:"—"; position:absolute; left:0; color:var(--faint);}
+
+  /* PROJECTS */
+  .proj-grid{display:grid; grid-template-columns:repeat(auto-fit, minmax(300px,1fr)); gap:22px;}
+  .proj-card{
+    position:relative; border:1px solid var(--line); background:var(--panel);
+    padding:26px 26px 24px; transition:border-color .2s, transform .2s;
+  }
+  .proj-card:hover{border-color:var(--amber-dim); transform:translateY(-2px);}
+  .proj-card .corner-br, .proj-card .corner-tl{
+    position:absolute; width:14px; height:14px; border-color:var(--cyan); border-style:solid; border-width:0;
+  }
+  .proj-card .corner-tl{top:-1px; left:-1px; border-top-width:2px; border-left-width:2px;}
+  .proj-card .corner-br{bottom:-1px; right:-1px; border-bottom-width:2px; border-right-width:2px;}
+  .proj-tag{
+    font-family:'JetBrains Mono', monospace; font-size:10.5px; color:var(--cyan);
+    text-transform:uppercase; letter-spacing:0.06em; margin-bottom:10px; display:block;
+  }
+  .proj-card h3{font-size:19px; color:#fff; margin-bottom:12px;}
+  .proj-card p{color:var(--muted); font-size:14px; margin-bottom:16px;}
+  .proj-stack{display:flex; flex-wrap:wrap; gap:7px;}
+  .chip{
+    font-family:'JetBrains Mono', monospace; font-size:11px; color:var(--muted);
+    border:1px solid var(--line); padding:4px 9px;
+  }
+
+  /* SKILLS */
+  .skills-grid{display:grid; grid-template-columns:repeat(auto-fit, minmax(220px,1fr)); gap:22px;}
+  .skill-group{border-left:2px solid var(--cyan-dim); padding-left:18px;}
+  .skill-group h4{font-family:'JetBrains Mono', monospace; font-size:12px; color:var(--cyan); text-transform:uppercase; letter-spacing:0.05em; margin-bottom:12px;}
+  .skill-group .items{display:flex; flex-wrap:wrap; gap:8px;}
+  .skill-pill{font-size:13.5px; color:var(--text); border:1px solid var(--line); padding:5px 12px; background:var(--panel);}
+
+  /* EDUCATION / ACHIEVEMENTS timeline-ish */
+  .edu-row{
+    display:grid; grid-template-columns:140px 1fr; gap:20px;
+    padding:20px 0; border-bottom:1px solid var(--line);
+  }
+  .edu-row:last-child{border-bottom:none;}
+  .edu-year{font-family:'JetBrains Mono', monospace; font-size:13px; color:var(--amber);}
+  .edu-name{font-size:16px; color:#fff; font-family:'Space Grotesk', sans-serif; font-weight:500;}
+  .edu-sub{color:var(--muted); font-size:13.5px; margin-top:4px;}
+  @media (max-width:560px){ .edu-row{grid-template-columns:1fr; gap:4px;} }
+
+  .ach-grid{display:grid; grid-template-columns:repeat(auto-fit, minmax(260px,1fr)); gap:20px;}
+  .ach-card{border:1px solid var(--line); background:var(--panel); padding:22px 24px;}
+  .ach-card .lbl{font-family:'JetBrains Mono', monospace; font-size:11px; color:var(--amber); text-transform:uppercase; letter-spacing:0.05em; margin-bottom:10px;}
+  .ach-card h4{font-size:16px; color:#fff; margin-bottom:8px; font-family:'Space Grotesk', sans-serif;}
+  .ach-card p{color:var(--muted); font-size:13.5px;}
+
+  .cert-list{list-style:none; margin-top:20px;}
+  .cert-list li{
+    display:flex; justify-content:space-between; align-items:center;
+    padding:14px 0; border-bottom:1px solid var(--line);
+    font-size:14.5px; color:var(--text); flex-wrap:wrap; gap:6px;
+  }
+  .cert-list li:last-child{border-bottom:none;}
+  .cert-list .src{color:var(--muted); font-family:'JetBrains Mono', monospace; font-size:12px;}
+
+  /* CONTACT / FOOTER */
+  .contact{
+    text-align:center; padding:90px 0 40px;
+  }
+  .contact h2{font-size:clamp(28px,4vw,40px); color:#fff; margin-bottom:16px;}
+  .contact p{color:var(--muted); max-width:480px; margin:0 auto 32px;}
+  .contact-links{display:flex; justify-content:center; gap:16px; flex-wrap:wrap;}
+  .btn{
+    font-family:'JetBrains Mono', monospace; font-size:13px;
+    border:1px solid var(--amber); color:var(--amber);
+    padding:12px 24px; text-decoration:none; display:inline-block;
+    transition:background .2s, color .2s;
+  }
+  .btn:hover{background:var(--amber); color:#1a1200;}
+  .btn.ghost{border-color:var(--line); color:var(--muted);}
+  .btn.ghost:hover{border-color:var(--cyan); color:var(--cyan); background:transparent;}
+
+  footer{
+    border-top:1px solid var(--line); padding:26px 0; text-align:center;
+    font-family:'JetBrains Mono', monospace; font-size:11.5px; color:var(--faint);
+  }
+
+  .reveal{opacity:0; transform:translateY(14px); transition:opacity .6s ease, transform .6s ease;}
+  .reveal.in{opacity:1; transform:none;}
+  @media (prefers-reduced-motion: reduce){
+    .reveal{opacity:1; transform:none; transition:none;}
+    .nav-mark .dot{animation:none;}
+    html{scroll-behavior:auto;}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <div class="nav-mark"><span class="dot"></span>REVATHI.M / AI_ENGINEER</div>
+    <nav class="nav-links">
+      <a href="#profile">profile</a>
+      <a href="#experience">experience</a>
+      <a href="#projects">projects</a>
+      <a href="#skills">skills</a>
+      <a href="#education">education</a>
+      <a href="#contact">contact</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <section class="hero" id="top">
+    <div class="frame">
+      <span class="corner-bl"></span><span class="corner-br"></span>
+      <div class="tagbar">
+        <span>detection_target: candidate.profile</span>
+        <span class="conf">confidence: 0.98</span>
+      </div>
+      <h1>Maka <span class="accent">Revathi</span></h1>
+      <div class="role">B.Tech CSE (AI &amp; ML) · Final Year · Applying — IN0008 AI Engineer Internship (6 Months, with PPO)</div>
+      <p class="lede">I build small, working AI systems end to end — from a CNN that spots fire in a photo to a planner that turns a syllabus into a study schedule — and I like shipping things people can actually use, not just notebooks.</p>
+      <div class="hero-meta">
+        <a href="mailto:m.revathi13599@gmail.com"><span class="sw">mail:</span> m.revathi13599@gmail.com</a>
+        <a href="tel:+919391480158"><span class="sw">tel:</span> +91 93914 80158</a>
+        <a href="https://github.com/revathi9925" target="_blank" rel="noopener"><span class="sw">git:</span> github.com/revathi9925</a>
+        <a href="https://linkedin.com/in/revathi-maka-6753a838a" target="_blank" rel="noopener"><span class="sw">in:</span> linkedin.com/in/revathi-maka</a>
+        <span><span class="sw">base:</span> Hyderabad, India</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="profile">
+    <div class="eyebrow">profile</div>
+    <div class="section-head"><h2>Who I am</h2></div>
+    <div class="profile-grid reveal">
+      <div class="profile-text">
+        <p>I'm a Computer Science &amp; Engineering (AI &amp; ML) undergraduate who learns by building — two deployed AI projects, a hackathon build, and a spot as a Google Gemini Student Ambassador so far. I'm looking for an internship where I can take real problems, not just assignments, and turn them into working models and interfaces.</p>
+        <p style="margin-top:14px;">My comfort zone is the full loop: data in, model trained and evaluated, result served through a simple interface someone can actually click through — currently in Python, with Streamlit as my go-to for getting a model in front of people fast.</p>
+      </div>
+      <div class="profile-stats">
+        <div class="stat-box"><div class="k">CGPA</div><div class="v">8.8 / 10 <span style="color:var(--faint); font-size:13px;">(through sem 6)</span></div></div>
+        <div class="stat-box"><div class="k">Deployed projects</div><div class="v">2 live builds</div></div>
+        <div class="stat-box"><div class="k">Current role</div><div class="v">Google Gemini Student Ambassador</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="eyebrow">experience</div>
+    <div class="section-head"><h2>Experience</h2></div>
+    <div class="exp-card reveal">
+      <div class="exp-badge">G</div>
+      <div>
+        <div class="exp-title">Google Gemini Student Ambassador</div>
+        <div class="exp-sub">Google · May 2026 — Present</div>
+        <ul class="exp-list">
+          <li>Selected to promote Google AI tools and technologies on campus.</li>
+          <li>Ran AI awareness sessions and hands-on demos to help students explore Gemini and its applications.</li>
+          <li>Guided fellow students on using Gemini AI tools and APIs for academic projects and practical learning.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="eyebrow">projects</div>
+    <div class="section-head"><h2>Projects</h2><span class="count">3 builds</span></div>
+    <div class="proj-grid">
+
+      <div class="proj-card reveal">
+        <span class="corner-tl"></span><span class="corner-br"></span>
+        <span class="proj-tag">Applied NLP / automation</span>
+        <h3>StudyPilot</h3>
+        <p>AI-powered study planner that reads a syllabus PDF and generates a personalised 7-day study schedule, with email reminders and PDF export so students actually follow through. Deployed on Streamlit for online access.</p>
+        <div class="proj-stack">
+          <span class="chip">Python</span><span class="chip">Streamlit</span><span class="chip">Groq API</span><span class="chip">pdfplumber</span><span class="chip">ReportLab</span>
+        </div>
+      </div>
+
+      <div class="proj-card reveal">
+        <span class="corner-tl"></span><span class="corner-br"></span>
+        <span class="proj-tag">Computer vision</span>
+        <h3>CNN-Based Fire Detection</h3>
+        <p>CNN model that classifies whether fire is present in an uploaded image. Processed image data with NumPy and Pandas, evaluated performance with Scikit-learn, and wrapped it in a Streamlit interface for instant upload-and-detect results.</p>
+        <div class="proj-stack">
+          <span class="chip">Python</span><span class="chip">NumPy</span><span class="chip">Pandas</span><span class="chip">Scikit-learn</span><span class="chip">Streamlit</span>
+        </div>
+      </div>
+
+      <div class="proj-card reveal">
+        <span class="corner-tl"></span><span class="corner-br"></span>
+        <span class="proj-tag">Computer vision · Hackathon build</span>
+        <h3>Sign Language Recognition</h3>
+        <p>Real-time system built at the St. Francis College for Women Hackathon that detects hand gestures via webcam and translates them into text, using OpenCV for gesture tracking.</p>
+        <div class="proj-stack">
+          <span class="chip">Python</span><span class="chip">OpenCV</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="eyebrow">skills</div>
+    <div class="section-head"><h2>Skills</h2></div>
+    <div class="skills-grid reveal">
+      <div class="skill-group">
+        <h4>Languages</h4>
+        <div class="items">
+          <span class="skill-pill">Python</span><span class="skill-pill">SQL</span><span class="skill-pill">HTML</span><span class="skill-pill">CSS</span><span class="skill-pill">Java</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h4>Libraries</h4>
+        <div class="items">
+          <span class="skill-pill">NumPy</span><span class="skill-pill">Pandas</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h4>Tools</h4>
+        <div class="items">
+          <span class="skill-pill">VS Code</span><span class="skill-pill">GitHub</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h4>Core subjects</h4>
+        <div class="items">
+          <span class="skill-pill">OOP</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h4>Working style</h4>
+        <div class="items">
+          <span class="skill-pill">Problem-solving</span><span class="skill-pill">Communication</span><span class="skill-pill">Time management</span><span class="skill-pill">Team collaboration</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="achievements">
+    <div class="eyebrow">achievements</div>
+    <div class="section-head"><h2>Achievements &amp; certificates</h2></div>
+    <div class="ach-grid reveal">
+      <div class="ach-card">
+        <div class="lbl">Hackathon</div>
+        <h4>Sign Language Recognition System</h4>
+        <p>St. Francis College for Women Hackathon — built a real-time gesture-to-text system with Python and OpenCV.</p>
+      </div>
+      <div class="ach-card">
+        <div class="lbl">Competition</div>
+        <h4>1st Place — State-Level Drawing Competition</h4>
+        <p>Awarded for originality and technical detail — visual design instincts I now bring to data and interface work.</p>
+      </div>
+    </div>
+    <ul class="cert-list reveal">
+      <li><span>AI &amp; ML (In Progress)</span><span class="src">Vishlesan i-Hub · IIT Patna</span></li>
+      <li><span>Machine Learning Fundamentals</span><span class="src">Infosys Springboard</span></li>
+      <li><span>Python Programming</span><span class="src">NPTEL</span></li>
+    </ul>
+  </section>
+
+  <section id="education">
+    <div class="eyebrow">education</div>
+    <div class="section-head"><h2>Education</h2></div>
+    <div class="reveal">
+      <div class="edu-row">
+        <div class="edu-year">2023 – 2027</div>
+        <div>
+          <div class="edu-name">B.Tech — Computer Science &amp; Engineering (AI &amp; ML)</div>
+          <div class="edu-sub">Vignan Institute of Technology and Science, Hyderabad · CGPA 8.8 (through sem 6)</div>
+        </div>
+      </div>
+      <div class="edu-row">
+        <div class="edu-year">2021 – 2023</div>
+        <div>
+          <div class="edu-name">Board of Intermediate Education (MPC)</div>
+          <div class="edu-sub">Ships Junior College, Hyderabad · 97%</div>
+        </div>
+      </div>
+      <div class="edu-row">
+        <div class="edu-year">2020 – 2021</div>
+        <div>
+          <div class="edu-name">Board of Secondary Education (SSC)</div>
+          <div class="edu-sub">Bhavya's Grammar High School, Hyderabad · 100%</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="contact">
+      <div class="eyebrow" style="justify-content:center;">contact</div>
+      <h2>Let's talk about IN0008</h2>
+      <p>Open to the 6-month AI Engineer internship and the PPO track that follows it — happy to walk through any of the projects above in more depth.</p>
+      <div class="contact-links">
+        <a class="btn" href="mailto:m.revathi13599@gmail.com">Email me</a>
+        <a class="btn ghost" href="https://github.com/revathi9925" target="_blank" rel="noopener">View GitHub</a>
+        <a class="btn ghost" href="https://linkedin.com/in/revathi-maka-6753a838a" target="_blank" rel="noopener">Connect on LinkedIn</a>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<footer>Maka Revathi — Hyderabad, India — built for IN0008 Campus Drive</footer>
+
+<script>
+  var els = document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, {threshold:0.12});
+    els.forEach(function(el){ io.observe(el); });
+  } else {
+    els.forEach(function(el){ el.classList.add('in'); });
+  }
+</script>
+
+</body>
+</html>
